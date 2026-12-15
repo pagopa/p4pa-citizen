@@ -15,8 +15,6 @@ See [p4pa-doc](https://github.com/pagopa/p4pa-doc) for further documentation.
 See [OpenAPI](openapi/generated.openapi.json), exposed through the following path:
 * `/swagger-ui/index.html`
 
-See [Postman collection](/postman/p4pa-citizen.postman_collection.json) and [Postman Environment](https://pagopa.atlassian.net/wiki/spaces/SPAC/pages/1094615081/Environment+collection+postman).
-
 ### 📌 Common HTTP status returned:
 * `200`: Successful operation;
 * `401`: Invalid access token provided, thus a new login is required;
@@ -110,9 +108,26 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 | CIE_WAIT_TIME_MILLIS                  | Cie retry waiting time (milliseconds)            | 500     |
 | CIE_PRINT_BODY_WHEN_ERROR             | To print body when an error occurs               | true    |
 
+##### 🌀 KAFKA
+| ENV                                 | DESCRIPTION                                                        | DEFAULT  |
+|-------------------------------------|--------------------------------------------------------------------|----------|
+| KAFKA_BINDER_BROKER                 | Comma separated list of brokers to which the Kafka binder connects |          |
+| KAFKA_CONFIG_METADATA_CLUSTER_CHECK_ENABLED | To enable connectio metadata validation request toward broker      | false    |
+| KAFKA_CONFIG_SASL_MECHANISM         | SASL mechanism                                                     | PLAIN    |
+| KAFKA_CONFIG_SECURITY_PROTOCOL      | Security protocol                                                  | SASL_SSL |
+
+###### 📤 KAFKA PRODUCERS
+| ENV                                   | DESCRIPTION                                       | DEFAULT |
+|---------------------------------------|---------------------------------------------------|---------|
+| KAFKA_AUDIT_TOPIC                     | Topic where to publish audit event                |         |
+| KAFKA_AUDIT_PRODUCER_SASL_JAAS_CONFIG | JAAS Config string used to perform authentication |         |
+| KAFKA_AUDIT_RETRIES                   | Max retries                                       | 180000  |
+| KAFKA_AUDIT_REQUEST_TIMEOUT_MS        | Request timeout (milliseconds)                    | 60000   |
+
     #### 💼 Business logic
 | ENV                          | DESCRIPTION                    | DEFAULT |
 |------------------------------|--------------------------------|---------|
+| ENABLE_KAFKA_AUDIT_APPENDER | If true, it will send audit data towards kafka topic ($KAFKA_AUDIT_TOPIC). | true |
 | SPONTANEOUS_EXPIRATION_DAYS  | Spontaneous expiration days    | 1       |
 | CIE_ORGANIZATION_FISCAL_CODE | Cie's organization fiscal code |         |
 
