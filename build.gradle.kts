@@ -71,7 +71,6 @@ val jwksRsaVersion = "0.24.2"
 val bouncycastleVersion = "1.87"
 val nimbusJoseJwtVersion = "10.11.1"
 val mapStructVersion = "1.6.3"
-val commonsLang3Version = "3.22.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -84,10 +83,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springframework.boot:spring-boot-starter-security")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-    exclude(group = "org.apache.commons", module = "commons-lang3")
-  }
-  implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
