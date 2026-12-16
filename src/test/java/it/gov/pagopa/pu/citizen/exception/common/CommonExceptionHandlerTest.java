@@ -14,7 +14,6 @@ import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.client5.http.HttpHostConnectException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -74,7 +73,6 @@ public abstract class CommonExceptionHandlerTest {
   protected RequestMappingHandlerAdapter requestMappingHandlerAdapterSpy;
 
   @RestController
-  @Slf4j
   protected static class TestController {
     @PostMapping(value = "/test", produces = MediaType.APPLICATION_JSON_VALUE)
     public String testEndpoint(@RequestParam(DATA) String data, @Valid @RequestBody TestRequestBody body) {
