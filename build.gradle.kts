@@ -66,14 +66,9 @@ val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val podamVersion = "8.0.2.RELEASE"
-val javaJwtVersion = "4.6.2"
-val jwksRsaVersion = "0.24.2"
-val bouncycastleVersion = "1.87"
-val nimbusJoseJwtVersion = "10.11.1"
 val mapStructVersion = "1.6.3"
 
 // CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 val lz4JavaVersion = "1.11.4"
 
@@ -101,14 +96,7 @@ dependencies {
   implementation("org.springframework.data:spring-data-commons")
   implementation("org.mapstruct:mapstruct:$mapStructVersion")
 
-  // validation token jwt
-  implementation("com.nimbusds:nimbus-jose-jwt:$nimbusJoseJwtVersion")
-  implementation("com.auth0:java-jwt:$javaJwtVersion")
-  implementation("com.auth0:jwks-rsa:$jwksRsaVersion")
-  implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
-
   // CVE Security dependencies
-  implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
   implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 

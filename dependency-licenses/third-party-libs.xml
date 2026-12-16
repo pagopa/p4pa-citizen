@@ -21,38 +21,13 @@
 <td><a href='https://www.gnu.org/licenses/lgpl-2.1'>LGPL-2.1-only</a></td>
 </tr>
 <tr>
-<td><a href='https://github.com/auth0/java-jwt'>com.auth0:java-jwt</a></td>
-<td>4.6.2</td>
-<td><a href='https://opensource.org/licenses/mit'>MIT</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/auth0/jwks-rsa-java'>com.auth0:jwks-rsa</a></td>
-<td>0.24.2</td>
-<td><a href='https://opensource.org/licenses/mit'>MIT</a></td>
-</tr>
-<tr>
 <td><a href='https://github.com/FasterXML/java-classmate'>com.fasterxml:classmate</a></td>
 <td>1.8.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://github.com/FasterXML/jackson-bom'>com.fasterxml.jackson:jackson-bom</a></td>
-<td>2.22.3</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
 <td><a href='https://github.com/FasterXML/jackson'>com.fasterxml.jackson.core:jackson-annotations</a></td>
 <td>2.21</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/FasterXML/jackson-core'>com.fasterxml.jackson.core:jackson-core</a></td>
-<td>2.21.8</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/FasterXML/jackson'>com.fasterxml.jackson.core:jackson-databind</a></td>
-<td>2.22.3</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -64,36 +39,6 @@
 <td><a href='https://github.com/luben/zstd-jni'>com.github.luben:zstd-jni</a></td>
 <td>1.5.7-17</td>
 <td><a href='https://opensource.org/licenses/BSD-2-Clause'>BSD-2-Clause</a></td>
-</tr>
-<tr>
-<td><a href='https://errorprone.info/error_prone_annotations'>com.google.errorprone:error_prone_annotations</a></td>
-<td>2.50.0</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/google/guava/'>com.google.guava:failureaccess</a></td>
-<td>1.0.3</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/google/guava/'>com.google.guava:guava</a></td>
-<td>33.7.2-jre</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td>com.google.guava:listenablefuture</td>
-<td>9999.0-empty-to-avoid-conflict-with-guava</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://github.com/google/j2objc/'>com.google.j2objc:j2objc-annotations</a></td>
-<td>3.1</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://connect2id.com'>com.nimbusds:nimbus-jose-jwt</a></td>
-<td>10.11.1</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://lysine.dev/okhttp/'>com.squareup.okhttp3:okhttp</a></td>
@@ -349,11 +294,6 @@
 <td><a href='https://tomcat.apache.org/'>org.apache.tomcat.embed:tomcat-embed-websocket</a></td>
 <td>11.0.27</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://www.bouncycastle.org/download/bouncy-castle-java/'>org.bouncycastle:bcprov-jdk18on</a></td>
-<td>1.87</td>
-<td><a href='https://www.bouncycastle.org/licence.html'>MIT</a></td>
 </tr>
 <tr>
 <td><a href='http://hdrhistogram.github.io/HdrHistogram/'>org.hdrhistogram:HdrHistogram</a></td>
