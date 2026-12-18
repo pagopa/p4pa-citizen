@@ -4,16 +4,10 @@ import it.gov.pagopa.pu.citizen.config.json.JsonConfig;
 import it.gov.pagopa.pu.citizen.connector.BaseApiHolderTest;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentStatus;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptOriginType;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -31,32 +25,28 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = DebtPositionsApiClientConfig.builder()
       .baseUrl("http://example.com")
       .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    apisHolder = new DebtPositionsApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+    apisHolder = new DebtPositionsApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getDebtPositionTypeOrgSearchControllerApi(null));
-  }
-
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock,
-      restTemplateMock
-    );
+    verifyApplicationNameConfiguration(apisHolder.getDebtPositionTypeOrgSearchControllerApi(null));
   }
 
   @Test
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
-        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE"),
-      new ParameterizedTypeReference<>() {}
+        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE")
+    );
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
+        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE")
     );
   }
 
@@ -65,8 +55,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
         .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -75,8 +63,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionTypeOrgWithActiveSpontaneousCountSearchControllerApi(accessToken)
         .crudDebtPositionTypeOrgWithActiveSpontaneousCountCountByOrganizationIds(List.of(1L)),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -85,8 +71,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionTypeOrgEntityControllerApi(accessToken)
         .crudGetDebtpositiontypeorg("1"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -95,8 +79,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getSpontaneousFormEntityControllerApi(accessToken)
         .crudGetSpontaneousform("1"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -106,8 +88,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getDebtPositionApi(accessToken)
         .getDebtPosition(
           1L),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -124,8 +104,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
           OffsetDateTime.now(),
           0, 1, null
         ),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -135,8 +113,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getReceiptApi(accessToken)
         .getReceiptDetail(
           1L, 1L, null, null),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -146,8 +122,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getReceiptNoPiiSearchControllerApi(accessToken)
         .crudReceiptsValidateReceiptDebtor(
           1L, 2L, "debtorFiscalCode"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -157,8 +131,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getInstallmentApi(accessToken)
         .getInstallmentsByIuvOrNav(
           "iuvOrNav", "debtorFiscalCode", 1L, List.of(InstallmentStatus.PAID)),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -168,8 +140,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getInstallmentNoPiiSearchControllerApi(accessToken)
         .crudInstallmentsFindDebtorUnpaidOrPaidByDebtPositionIdAndPaymentOptionId(
           1L, 2L, "debtorFiscalCode", 3L),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -179,8 +149,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
       accessToken -> apisHolder.getReceiptNoPiiEntityControllerApi(accessToken)
         .crudGetReceiptnopii(
           "1"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -189,8 +157,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getTransferApi(accessToken)
         .verifyPostalIban(new ArrayList<>()),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 }
